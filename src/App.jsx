@@ -1,0 +1,79 @@
+import React, { useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import ResumeUpload from "./pages/ResumeUpload";
+import ResumeSummary from "./pages/ResumeSummary";
+import InterviewPage from "./pages/InterviewPage";
+import LoginPage from "./pages/LoginPage";
+import SignupPage from "./pages/SignupPage";
+
+function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userData, setUserData] = useState(null);
+
+  const handleLogin = (data) => {
+    setIsLoggedIn(true);
+    setUserData(data);
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setUserData(null);
+  };
+
+  return (
+    <>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            !isLoggedIn ? (
+              <LoginPage onLogin={handleLogin} />
+            ) : (
+              <Navigate to="/upload" replace />
+            )
+          }
+        />
+        <Route
+          path="/upload"
+          element={
+            isLoggedIn ? (
+              <ResumeUpload userEmail={userData?.email} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route
+          path="/resume-summary"
+          element={
+            isLoggedIn ? (
+              <ResumeSummary />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route
+          path="/start-interview"
+          element={
+            isLoggedIn ? (
+              <InterviewPage />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+            <Route
+          path="/SignupPage"
+          element={
+              <SignupPage />
+
+          }
+        />
+      </Routes>
+    </>
+  );
+}
+
+export default App;
